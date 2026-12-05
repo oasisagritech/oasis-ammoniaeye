@@ -3,6 +3,7 @@ message: "If you use this, please cite it."
 title: "AmmoniaEye (PondBio)"
 type: software
 version: 0.1.0
+doi: 10.5281/zenodo.24876754
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/oasisagritech/oasis-ammoniaeye"
