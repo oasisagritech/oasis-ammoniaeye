@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it."
+title: "AmmoniaEye (PondBio)"
+type: software
+version: 0.1.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/oasisagritech/oasis-ammoniaeye"
+authors:
+  - family-names: Haddad
+    given-names: Hicham
+    orcid: "https://orcid.org/0009-0006-3958-1190"
+    affiliation: "Oasis Agritech"
+keywords: [open-hardware, offline-first, raspberry-pi, agtech, openscad, aquaculture, fish-pond, tilapia, dissolved-oxygen, ammonia, ph]
+abstract: "Pond water pod for fish ponds and tanks: dissolved oxygen, pH and temperature, plus a daily camera read of an ammonia test cup, combined into a toxic unionized ammonia estimate. Research prototype: no real-world data yet."

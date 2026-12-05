@@ -1,0 +1,9 @@
+[project]
+name = "oasis-ammoniaeye"
+version = "0.1.0"
+description = "Pond water pod for fish ponds and tanks: dissolved oxygen, pH and temperature, plus a daily camera read of an ammonia test cup, combined into a toxic unionized ammonia estimate."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

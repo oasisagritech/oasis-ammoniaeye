@@ -1,0 +1,25 @@
+# AmmoniaEye (PondBio)
+
+AmmoniaEye (PondBio) is a pond or tank pod for intensive Nile tilapia, fish plus duckweed systems, and shrimp or prawn ponds. It logs dissolved oxygen, pH and water temperature every 5 to 15 minutes, and once or twice a day photographs a standard ammonia test cup with a small camera. From total ammonia, pH and temperature it calculates the toxic unionized ammonia fraction, and it shows simple prompts: aerate, skip a feeding, flush water or route it to the duckweed channels, check buffering. It sits between the Fish activity monitor and AquaGreen. It is not for black soldier fly larvae (that is FrassPulse).
+
+**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
+
+## Contents
+- `src/ammoniaeye/core.py` - the calculation
+- `src/ammoniaeye/export.py` - writes the shared Oasis export format (checked by [oasis-discovery](https://github.com/oasisagritech/oasis-discovery))
+- `bom/parts_list.csv` - parts, no prices yet
+- `hardware/openscad/reagent_cup_holder.scad` - editable mount, CAD drafted only
+- `hardware/wiring.md` - how the parts connect
+- `docs/FIELD_PROTOCOL.md` - how to run a first honest test
+- `tests/` - `pytest -q`
+
+## Known limits
+- Numbers marked 'owner design value' come from the owner's spec and have not been validated in any field or bench test.
+- The decision limits in `core.py` (DO 4.0 and 5.5 mg/L, unionized ammonia 0.02 mg/L, pH swing 0.5) are owner design values to be set for your species and pond, not published limits.
+- The unionized ammonia formula (Emerson et al. 1975, freshwater) ignores salinity; for shrimp or brackish ponds it needs a salinity correction that is not included.
+- The camera colour read of the test cup has not been calibrated; the bench test is what decides whether it works.
+- Galvanic DO probes, pH electrodes and cameras foul and drift in muddy ponds; cleaning and re-calibration schedules are not yet known.
+- A pH electrode and a DO probe in the same water can disturb each other (ground loop); the bench test checks this and a pH signal isolator may be needed.
+- Nothing has been built or measured yet.
+
+MIT licence. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.

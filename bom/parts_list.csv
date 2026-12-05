@@ -1,0 +1,12 @@
+id,part,qty,notes,price_usd
+01,ESP32-S3 board (pond bank) or Raspberry Pi Zero 2 W (indoor tank),1,logger,
+02,Galvanic dissolved oxygen probe with interface,1,largest single cost,
+03,Gel-filled pH electrode with interface,1,needs 4.0 and 7.0 buffers,
+04,Waterproof temperature probe (DS18B20 type),1,used to correct pH, DO and ammonia,
+05,Small camera module,1,for the test cup,
+06,White LED ring,1,fixed, repeatable light,
+07,Ammonia test reagent (salicylate or Nessler) and cuvettes,1,a standard liquid test,
+08,pH signal isolator,1,only if the bench test shows interference,
+09,20 W solar panel (pond bank),1,owner design value,
+10,3.2 V 6 Ah LiFePO4 battery,1,owner design value,
+11,Weatherproof enclosure and cable glands,1,,
