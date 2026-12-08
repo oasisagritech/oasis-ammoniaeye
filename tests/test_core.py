@@ -35,6 +35,27 @@ def test_units_are_nitrogen_and_kit_readings_convert():
         tan_as_n(1.0, "ppm")
 
 
+def test_missing_or_impossible_readings_are_named_not_silent():
+    nan, inf = float("nan"), float("inf")
+    for bad in (nan, inf, -inf, None, -1.0):
+        assert any("check the sensor" in m for m in advice(bad, 0.01, 0.1))
+        assert any("check the sensor" in m for m in advice(5.0, bad, 0.1))
+    # a bad ammonia value does not hide a real oxygen problem
+    msgs = advice(3.0, nan, 0.1)
+    assert any("aerating" in m for m in msgs) and any("ammonia" in m for m in msgs)
+    for f in (lambda: tan_as_n(nan, "N"), lambda: unionized_nh3(inf, 8, 25),
+              lambda: unionized_fraction(nan, 25), lambda: unionized_fraction(8, nan)):
+        with pytest.raises(ValueError):
+            f()
+
+
+def test_stale_ammonia_is_flagged():
+    assert not any("stale" in m for m in advice(5.0, 0.01, 0.1, nh3_age_h=6))
+    assert any("stale" in m for m in advice(5.0, 0.01, 0.1, nh3_age_h=30))
+    assert any("stale" in m for m in advice(5.0, 0.01, 0.1, nh3_age_h=10, stale_h=8))
+    assert advice(5.0, 0.01, 0.1) == []   # age unknown: no flag
+
+
 def test_bad_input():
     with pytest.raises(ValueError):
         unionized_fraction(15, 25)
