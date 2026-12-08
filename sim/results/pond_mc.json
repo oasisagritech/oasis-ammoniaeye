@@ -1,0 +1,342 @@
+{
+  "note": "Predicted from assumed pond behaviour and sensor errors; not measured.",
+  "runs": 200,
+  "seed": 20261208,
+  "settings": {
+    "perfect sensors, cup read once a day": {
+      "sensors": {
+        "do_sd": 0,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0,
+        "tan_steps": [],
+        "tan_rel_sd": 0,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.0011320967353608622,
+          "false_share_of_shown": 0.19168939701700424
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.0018924583189965278,
+          "false_share_of_shown": 0.3187257801073949
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "fresh calibration, continuous colour read": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0.5,
+        "tan_steps": [],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.06628734362557477,
+          "false_share_of_shown": 0.06865583683509276
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.03446870718153248,
+          "false_share_of_shown": 0.03816274857035575
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.028456096673889545,
+          "false_share_of_shown": 0.21424369225670134
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.019479808564546904,
+          "false_share_of_shown": 0.32657500402814327
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "colour chart steps 0/0.25/0.5/1/2/4 mg/L": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0.5,
+        "tan_steps": [
+          0,
+          0.25,
+          0.5,
+          1,
+          2,
+          4
+        ],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.06628734362557477,
+          "false_share_of_shown": 0.06865583683509276
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.03446870718153248,
+          "false_share_of_shown": 0.03816274857035575
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.049202665806068246,
+          "false_share_of_shown": 0.19595220973652974
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.05610904313553755,
+          "false_share_of_shown": 0.3048258623370789
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "two weeks of fouling, no recalibration": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.01,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.02,
+        "temp_offset_u": 0.5,
+        "tan_steps": [],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.01733925865036348,
+          "false_share_of_shown": 0.22290612875048246
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.1737442887486438,
+          "false_share_of_shown": 0.009259202706912032
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.04056082330582492,
+          "false_share_of_shown": 0.26855890933090687
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.06977071538052489,
+          "false_share_of_shown": 0.371710769555802
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "twice-daily cup reads": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0.5,
+        "tan_steps": [],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 2,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.06569652444193275,
+          "false_share_of_shown": 0.06879424453063994
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.03414271379308589,
+          "false_share_of_shown": 0.03833084826907667
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.028988848078765245,
+          "false_share_of_shown": 0.21474613906011797
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.018439738496668648,
+          "false_share_of_shown": 0.33072772256110566
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "perfect sensors, cup reading lapses after 3 h": {
+      "sensors": {
+        "do_sd": 0,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0,
+        "tan_steps": [],
+        "tan_rel_sd": 0,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 3
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.3980882420740422,
+          "false_share_of_shown": 0.028901304153787666
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.6898088773499328,
+          "false_share_of_shown": 0.08114619286988348
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "fresh calibration, cup reading lapses after 3 h": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0.5,
+        "tan_steps": [],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 11,
+        "tan_hold_hours": 3
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.06628734362557477,
+          "false_share_of_shown": 0.06865583683509276
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.03446870718153248,
+          "false_share_of_shown": 0.03816274857035575
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.42354761209550595,
+          "false_share_of_shown": 0.06916860364123646
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.694938847008039,
+          "false_share_of_shown": 0.08999720070915368
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    },
+    "fresh calibration, cup read at 16:00 (afternoon pH peak)": {
+      "sensors": {
+        "do_sd": 0.2,
+        "do_drift_per_day": 0.0,
+        "ph_offset_u": 0.1,
+        "ph_drift_per_day": 0.0,
+        "temp_offset_u": 0.5,
+        "tan_steps": [],
+        "tan_rel_sd": 0.15,
+        "tan_reads_per_day": 1,
+        "tan_read_hour": 16,
+        "tan_hold_hours": 24.0
+      },
+      "prompts": {
+        "aerate": {
+          "true_share_of_time": 0.1931001984126984,
+          "missed_share_of_true": 0.06628734362557477,
+          "false_share_of_shown": 0.06865583683509276
+        },
+        "reduce aeration": {
+          "true_share_of_time": 0.4869122023809524,
+          "missed_share_of_true": 0.03446870718153248,
+          "false_share_of_shown": 0.03816274857035575
+        },
+        "skip feeding": {
+          "true_share_of_time": 0.4841592261904762,
+          "missed_share_of_true": 0.12030448791832511,
+          "false_share_of_shown": 0.06393834011054302
+        },
+        "exchange water": {
+          "true_share_of_time": 0.3171527777777778,
+          "missed_share_of_true": 0.1810582126434984,
+          "false_share_of_shown": 0.080481872700612
+        },
+        "check buffering": {
+          "true_share_of_time": 0.6392857142857142,
+          "missed_share_of_true": 0.0,
+          "false_share_of_shown": 0.0
+        }
+      }
+    }
+  }
+}
