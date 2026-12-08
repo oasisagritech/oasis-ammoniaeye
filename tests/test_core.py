@@ -1,5 +1,5 @@
 import pytest
-from ammoniaeye.core import unionized_fraction, unionized_nh3, advice
+from ammoniaeye.core import unionized_fraction, unionized_nh3, advice, tan_as_n, nh3_n_to_nh3
 
 
 def test_fraction_rises_with_ph_and_temperature():
@@ -23,6 +23,16 @@ def test_advice_low_oxygen():
 
 def test_advice_quiet_when_fine():
     assert advice(5.0, 0.01, 0.1) == []
+
+
+def test_units_are_nitrogen_and_kit_readings_convert():
+    # 1 mg/L NH3 is 0.822 mg/L N; 1 mg/L NH4+ is 0.776 mg/L N
+    assert tan_as_n(1.0, "N") == 1.0
+    assert tan_as_n(1.0, "NH3") == pytest.approx(14.007 / 17.031)
+    assert tan_as_n(1.0, "NH4") == pytest.approx(14.007 / 18.039)
+    assert nh3_n_to_nh3(0.0165) == pytest.approx(0.0201, abs=1e-4)
+    with pytest.raises(ValueError):
+        tan_as_n(1.0, "ppm")
 
 
 def test_bad_input():

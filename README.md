@@ -2,7 +2,7 @@
 
 AmmoniaEye (PondBio) is a pond or tank pod for intensive Nile tilapia, fish plus duckweed systems, and shrimp or prawn ponds. It logs dissolved oxygen, pH and water temperature every 5 to 15 minutes, and once or twice a day photographs a standard ammonia test cup with a small camera. From total ammonia, pH and temperature it calculates the toxic unionized ammonia fraction, and it shows simple prompts: aerate, skip a feeding, flush water or route it to the duckweed channels, check buffering. It sits between the Fish activity monitor and AquaGreen. It is not for black soldier fly larvae (that is FrassPulse).
 
-**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
 
 ## Contents
 - `src/ammoniaeye/core.py` - the calculation
@@ -15,7 +15,8 @@ AmmoniaEye (PondBio) is a pond or tank pod for intensive Nile tilapia, fish plus
 
 ## Known limits
 - Numbers marked 'owner design value' come from the owner's spec and have not been validated in any field or bench test.
-- The decision limits in `core.py` (DO 4.0 and 5.5 mg/L, unionized ammonia 0.02 mg/L, pH swing 0.5) are owner design values to be set for your species and pond, not published limits.
+- Ammonia units: the calculation works in mg/L of nitrogen. It takes total ammonia nitrogen (TAN-N) and returns un-ionized ammonia nitrogen (NH3-N). Test kits report either "as N" or as NH3 or NH4, so convert the kit reading with `tan_as_n(value, "N" | "NH3" | "NH4")` first; published limits quoted as mg/L NH3 convert with `nh3_n_to_nh3()`. Mixing the bases is a 22-29% error.
+- The decision limits in `core.py` (DO 4.0 and 5.5 mg/L, un-ionized ammonia 0.02 mg/L NH3-N, pH swing 0.5) are owner design values to be set for your species and pond, not published limits.
 - The unionized ammonia formula (Emerson et al. 1975, freshwater) ignores salinity; for shrimp or brackish ponds it needs a salinity correction that is not included.
 - The camera colour read of the test cup has not been calibrated; the bench test is what decides whether it works.
 - Galvanic DO probes, pH electrodes and cameras foul and drift in muddy ponds; cleaning and re-calibration schedules are not yet known.

@@ -4,11 +4,21 @@ Unionized ammonia uses the freshwater equations of Emerson et al. (1975):
   pKa = 0.09018 + 2729.92 / (T + 273.15)
   fraction NH3 = 1 / (1 + 10 ** (pKa - pH))
 It ignores salinity, so it is NOT suitable for brackish or sea water without a correction.
+
+Units: every ammonia value in this module is mg/L of NITROGEN. The input is total ammonia
+nitrogen (TAN, mg/L NH3-N + NH4-N) and the result is un-ionized ammonia nitrogen (mg/L NH3-N).
+Test kits report either "as N" or as NH3 or NH4; convert with tan_as_n() before calling
+unionized_nh3(). Literature limits are often quoted as mg/L NH3; nh3_n_to_nh3() converts.
+Mixing the two bases is an error of about 22% (NH3) or 29% (NH4).
 """
+
+N_G_MOL, NH3_G_MOL, NH4_G_MOL = 14.007, 17.031, 18.039
+NH3_PER_N = NH3_G_MOL / N_G_MOL   # 1.216
+NH4_PER_N = NH4_G_MOL / N_G_MOL   # 1.288
 
 DO_LOW_MG_L = 4.0        # aerate now below this (owner design value)
 DO_OK_MG_L = 5.5         # may reduce aeration above this (owner design value)
-NH3_LIMIT_MG_L = 0.02    # reduce or skip feeding above this (owner design value)
+NH3_LIMIT_MG_L = 0.02    # mg/L NH3-N; reduce or skip feeding above this (owner design value)
 PH_SWING_LIMIT = 0.5     # check buffering above this day swing (owner design value)
 
 
@@ -21,8 +31,27 @@ def unionized_fraction(ph, temp_c):
     return 1.0 / (1.0 + 10 ** (pka - ph))
 
 
+def tan_as_n(value_mg_l, reported_as):
+    """Total ammonia from a test kit, converted to mg/L nitrogen (TAN-N).
+
+    reported_as: "N" if the kit says "as N" / "NH3-N" / "TAN-N"; "NH3" if it reports
+    mg/L ammonia (NH3); "NH4" if it reports mg/L ammonium (NH4+). Read the kit's label.
+    """
+    factor = {"N": 1.0, "NH3": NH3_PER_N, "NH4": NH4_PER_N}.get(reported_as)
+    if factor is None:
+        raise ValueError('reported_as must be "N", "NH3" or "NH4"')
+    if value_mg_l < 0:
+        raise ValueError("ammonia cannot be negative")
+    return value_mg_l / factor
+
+
+def nh3_n_to_nh3(nh3_n_mg_l):
+    """Un-ionized ammonia as nitrogen (mg/L NH3-N) to mg/L NH3, the basis of many published limits."""
+    return nh3_n_mg_l * NH3_PER_N
+
+
 def unionized_nh3(tan_mg_l, ph, temp_c):
-    """Toxic NH3-N in mg/L from total ammonia nitrogen, pH and temperature."""
+    """Un-ionized ammonia in mg/L NH3-N from total ammonia nitrogen (mg/L TAN-N), pH and temperature."""
     if tan_mg_l < 0:
         raise ValueError("TAN cannot be negative")
     return tan_mg_l * unionized_fraction(ph, temp_c)
