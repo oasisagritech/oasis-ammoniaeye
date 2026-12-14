@@ -3,3 +3,6 @@ __pycache__/
 *.egg-info/
 private/
 *.stl
+
+# published 3D parts are rendered from the .scad next to them
+!hardware/openscad/stl/*.stl

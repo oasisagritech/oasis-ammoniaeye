@@ -1,5 +1,5 @@
 // AmmoniaEye: dark cup holder with a white LED ring and a fixed camera seat for photographing the ammonia test cuvette
-// CAD drafted. Not yet rendered, sliced or printed. Check every dimension against the real part first.
+// CAD drafted. Rendered to STL; not sliced or printed. Check every dimension against the real part first.
 cup_d = 20;      // mm, test cuvette outer diameter (measure yours)
 cup_h = 50;
 wall = 3;
