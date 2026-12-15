@@ -1,0 +1,5 @@
+site_id,entity_id,batch_id,timestamp_utc,kit_slug,kit_version,kit_doi,quality_flag,operator_id,data_origin,tan_mg_l,ph,water_temp_c,do_mg_l,unionized_nh3_mg_l,ammonia_basis
+SIM,SIM01,SIM01,2026-01-01T00:00:00Z,ammoniaeye,0.2.0,10.5281/zenodo.24876754,OK,REPLAY,SYNTHETIC,0,7,25,6,0.0,N
+SIM,SIM01,SIM01,2026-01-01T00:10:00Z,ammoniaeye,0.2.0,10.5281/zenodo.24876754,OK,REPLAY,SYNTHETIC,1,7,25,6,0.00563855384336188,N
+SIM,SIM01,SIM01,2026-01-01T00:20:00Z,ammoniaeye,0.2.0,10.5281/zenodo.24876754,OK,REPLAY,SYNTHETIC,1,8,25,6,0.053662336661957265,N
+SIM,SIM01,SIM01,2026-01-01T00:30:00Z,ammoniaeye,0.2.0,10.5281/zenodo.24876754,OK,REPLAY,SYNTHETIC,1,9,25,6,0.3618593852293677,N

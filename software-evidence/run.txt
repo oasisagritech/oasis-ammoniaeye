@@ -1,0 +1,100 @@
+$ python -m pytest -p no:cacheprovider -q -rA
+
+...............                                                          [100%]
+=================================== PASSES ====================================
+_________________________________ test_replay _________________________________
+---------------------------- Captured stdout call -----------------------------
+4 synthetic rows checked after export
+
+=========================== short test summary info ===========================
+PASSED sim/test_pond_mc.py::test_perfect_sensors_make_no_oxygen_or_buffering_errors
+PASSED sim/test_pond_mc.py::test_once_a_day_cup_read_gives_false_ammonia_prompts_even_with_perfect_sensors
+PASSED sim/test_pond_mc.py::test_afternoon_read_trades_false_alarms_for_misses
+PASSED sim/test_pond_mc.py::test_fouled_oxygen_probe_over_aerates
+PASSED sim/test_pond_mc.py::test_uses_the_kits_own_limits
+PASSED sim/test_replay.py::test_replay
+PASSED tests/test_core.py::test_fraction_rises_with_ph_and_temperature
+PASSED tests/test_core.py::test_known_order_of_magnitude
+PASSED tests/test_core.py::test_nh3_scales_with_tan
+PASSED tests/test_core.py::test_advice_low_oxygen
+PASSED tests/test_core.py::test_advice_quiet_when_fine
+PASSED tests/test_core.py::test_units_are_nitrogen_and_kit_readings_convert
+PASSED tests/test_core.py::test_missing_or_impossible_readings_are_named_not_silent
+PASSED tests/test_core.py::test_stale_ammonia_is_flagged
+PASSED tests/test_core.py::test_bad_input
+15 passed in 2.93s
+
+$ python sim/replay_export.py ../../evidence/ammoniaeye/synthetic-export.csv
+
+4 synthetic rows checked after export
+
+$ python sim/pond_mc.py --runs 50 --seed 20261215 --output ../../evidence/ammoniaeye/model.json
+
+
+perfect sensors, cup read once a day
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     0.0%              0.0%
+  reduce aeration             49.7%     0.0%              0.0%
+  skip feeding                56.0%     0.1%             18.3%
+  exchange water              40.6%     0.2%             26.7%
+  check buffering             61.0%     0.0%              0.0%
+
+fresh calibration, continuous colour read
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     8.0%              9.9%
+  reduce aeration             49.7%     3.7%              3.3%
+  skip feeding                56.0%     2.4%             19.5%
+  exchange water              40.6%     1.5%             26.4%
+  check buffering             61.0%     0.0%              0.0%
+
+colour chart steps 0/0.25/0.5/1/2/4 mg/L
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     8.0%              9.9%
+  reduce aeration             49.7%     3.7%              3.3%
+  skip feeding                56.0%     3.8%             17.7%
+  exchange water              40.6%     4.1%             23.5%
+  check buffering             61.0%     0.0%              0.0%
+
+two weeks of fouling, no recalibration
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     2.1%             28.8%
+  reduce aeration             49.7%    18.4%              0.9%
+  skip feeding                56.0%     2.4%             23.1%
+  exchange water              40.6%     4.5%             29.7%
+  check buffering             61.0%     0.0%              0.0%
+
+twice-daily cup reads
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     8.4%              9.9%
+  reduce aeration             49.7%     3.7%              3.2%
+  skip feeding                56.0%     2.4%             19.5%
+  exchange water              40.6%     1.6%             27.5%
+  check buffering             61.0%     0.0%              0.0%
+
+perfect sensors, cup reading lapses after 3 h
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     0.0%              0.0%
+  reduce aeration             49.7%     0.0%              0.0%
+  skip feeding                56.0%    49.1%              2.8%
+  exchange water              40.6%    75.4%              7.5%
+  check buffering             61.0%     0.0%              0.0%
+
+fresh calibration, cup reading lapses after 3 h
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     8.0%              9.9%
+  reduce aeration             49.7%     3.7%              3.3%
+  skip feeding                56.0%    51.0%              7.0%
+  exchange water              40.6%    75.8%              7.3%
+  check buffering             61.0%     0.0%              0.0%
+
+fresh calibration, cup read at 16:00 (afternoon pH peak)
+  prompt            true, % of time   missed  false when shown
+  aerate                      18.5%     8.0%              9.9%
+  reduce aeration             49.7%     3.7%              3.3%
+  skip feeding                56.0%    10.9%              6.0%
+  exchange water              40.6%    14.3%              6.1%
+  check buffering             61.0%     0.0%              0.0%
+
+wrote ..\..\evidence\ammoniaeye\model.json
+
+Result: 15 passed
