@@ -1,10 +1,10 @@
 # AmmoniaEye (PondBio)
 
-**Software prototype (TRL 3)** · Freshwater ammonia calculation and export. [Synthetic checks and limits](SOFTWARE-EVIDENCE.md). Hardware and field performance remain unverified.
+**Concept (TRL 2)** · Freshwater ammonia calculation and export: software checked on synthetic data only ([checks and limits](SOFTWARE-EVIDENCE.md)). No physical build, real data or field trial yet.
 
 AmmoniaEye (PondBio) is a pond or tank pod for intensive Nile tilapia, fish plus duckweed systems, and shrimp or prawn ponds. It logs dissolved oxygen, pH and water temperature every 5 to 15 minutes, and once or twice a day photographs a standard ammonia test cup with a small camera. From total ammonia, pH and temperature it calculates the toxic unionized ammonia fraction, and it shows simple prompts: aerate, skip a feeding, flush water or route it to the duckweed channels, check buffering. It sits between the Fish activity monitor and AquaGreen. It is not for black soldier fly larvae (that is FrassPulse).
 
-**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. Physical print and fit checks are pending.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
 
 ## Contents
 - `src/ammoniaeye/core.py` - the calculation

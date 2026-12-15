@@ -3,10 +3,10 @@ cff-version: 1.2.0
 message: If you use this work, please cite it as below.
 type: software
 title: 'AmmoniaEye (PondBio): dissolved oxygen, pH, temperature and camera-read ammonia for fish ponds'
-abstract: AmmoniaEye (PondBio) software prototype for freshwater ammonia calculation and export. At fixed
-  temperature and total ammonia, the un-ionized fraction increased with pH. The export explicitly labels
-  the nitrogen basis. The existing model also ran 50 repeats per setting with seed 20261215. Physical
-  calibration and field validation are pending.
+abstract: A pond or tank pod that logs dissolved oxygen, pH and water temperature and photographs a standard
+  ammonia test cup once or twice a day, then calculates the toxic un-ionized ammonia fraction. It is a
+  research prototype; nothing has been built or measured yet.
+  Version 0.2.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
 authors:
 - given-names: Hicham
   family-names: Haddad
