@@ -1,0 +1,12 @@
+{
+  "reagent_cup_holder": {
+    "volume": 37386.0,
+    "bed_area": 1016.8,
+    "overhang": 37.9,
+    "size": [
+      36.0,
+      36.0,
+      53.0
+    ]
+  }
+}
