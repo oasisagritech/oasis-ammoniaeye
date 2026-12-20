@@ -11,3 +11,4 @@ jobs:
       - run: pip install numpy pytest
       - run: python -m pytest -q
       - run: python sim/pond_mc.py --runs 20 --output /tmp/pond_mc.json
+      - run: python sim/dawn_forecast.py --runs 20 --output /tmp/dawn_forecast.json

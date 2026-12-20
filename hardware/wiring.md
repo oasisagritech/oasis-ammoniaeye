@@ -1,6 +1,10 @@
 # Wiring (draft, not yet built)
-- DO probe, pH electrode and temperature probe each go to their own interface; the pH channel may need a signal isolator if the bench test shows the pH reading jumping when the DO probe touches the water.
-- Camera and white LED ring sit inside a closed dark cup holder, so room light cannot change the colour reading.
-- Pond bank: ESP32-S3 with a 20 W solar panel and a 3.2 V 6 Ah LiFePO4 battery and a proper charge controller. Indoor tank: Raspberry Pi Zero 2 W on a 12 V supply.
-- Log DO, pH and temperature every 5 to 15 minutes. Photograph the test cup once or twice a day, 1 to 2 hours after peak feeding.
+- DO probe, pH electrode, conductivity probe and temperature probe each go to their own interface. With three probes in the same pond, put every probe circuit on its own electrically isolated carrier; without isolation the pH and conductivity readings can jump when the other probes touch the water.
+- Optical DO probe (preferred): RS485 Modbus through an RS485 to TTL adapter, powered from the 12 V battery. Galvanic DO probe (alternative): its interface board, and send it the salinity so it converts to mg/L correctly (Atlas EZO-DO: `S,<value>,ppt`; it matters above 2,500 uS/cm).
+- Conductivity: Atlas EZO-EC with the K 1.0 probe, as in SalinityEye. Turn salinity into ppt with `water.salinity_from_ec()` or read the circuit's own salinity output, and pass it to the oxygen and ammonia calculations.
+- Camera and white LED ring sit inside a closed dark cup holder, so room light cannot change the colour reading. One cup holds the ammonia test and a second the nitrite test.
+- Alarm: a 12 V siren through a relay on one output pin. It sounds for any code from `water.alarms()` (oxygen low now, oxygen forecast low before dawn, water too cold or too hot, probe reading missing or old). The same text goes out by SMS through the board's 4G modem where there is mobile signal. The siren works with no network at all. Do not let the pod switch aerators off on its own: alarm only until the bench and pond tests are done.
+- Night forecast: from dusk (about 19:00) the pod fits a straight line to the oxygen readings and projects it to 06:00 (`water.project_do()`); the alarm sounds if the projection is below 4 mg/L (UF/IFAS FA27). Recalculate at every reading after 21:00.
+- Pond bank: ESP32 4G board on a 12.8 V LiFePO4 battery with a 20 W solar panel, a proper charge controller and a 5 V buck converter for the board. Indoor tank: Raspberry Pi Zero 2 W on a 12 V supply.
+- Log DO, pH, conductivity and temperature every 5 to 15 minutes. Photograph the ammonia and nitrite cups once a day at 16:00, an hour after the afternoon feeding and near the afternoon pH peak (the simulation in sim/README.md found this cut false exchange-water prompts from 33% to 8%).
 Keep mains power out of the water. Have a qualified person do any mains wiring.

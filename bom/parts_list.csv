@@ -1,12 +1,19 @@
 id,part,qty,notes,price_usd
-01,ESP32-S3 board (pond bank) or Raspberry Pi Zero 2 W (indoor tank),1,logger,
-02,Galvanic dissolved oxygen probe with interface,1,largest single cost,
-03,Gel-filled pH electrode with interface,1,needs 4.0 and 7.0 buffers,
-04,Waterproof temperature probe (DS18B20 type),1,used to correct pH, DO and ammonia,
-05,Small camera module,1,for the test cup,
-06,White LED ring,1,fixed, repeatable light,
-07,Ammonia test reagent (salicylate or Nessler) and cuvettes,1,a standard liquid test,
-08,pH signal isolator,1,only if the bench test shows interference,
-09,20 W solar panel (pond bank),1,owner design value,
-10,3.2 V 6 Ah LiFePO4 battery,1,owner design value,
-11,Weatherproof enclosure and cable glands,1,,
+01,ESP32 board with 4G LTE Cat-1 modem for SMS (e.g. LILYGO T-A7670; check the modem band for your country) or Raspberry Pi Zero 2 W (indoor tank),1,logger and alarm sender; listed 29.61-32.89 at lilygo.cc on 2026-12-20 (sold out that day),
+02a,Optical (fluorescence) dissolved oxygen probe RS485 Modbus (DFRobot SEN0681 seawater version for brackish ponds or SEN0680 freshwater),1,preferred: no membrane or electrolyte; film about 1 year; 10-30 V; listed 209 (SEN0681) or 199 (SEN0680) at dfrobot.com on 2026-12-20; accuracy +-3% of full scale so bench it at 2-5 mg/L,209
+02b,OR galvanic dissolved oxygen probe with interface (Atlas DO kit or DFRobot SEN0237-A),1,alternative to 02a: new membrane cap every 1-2 months in muddy water and monthly filling solution (DFRobot); listed 344.99 (Atlas) or 169 (DFRobot) on 2026-12-20,
+03,Gel-filled pH electrode with interface on an electrically isolated carrier (e.g. Atlas pH kit),1,needs 4.0 and 7.0 buffers; Atlas kit includes an isolated carrier; listed 174.99 at atlas-scientific.com on 2026-12-20,174.99
+04,Waterproof temperature probe (DS18B20 type),1,used to correct pH and DO and ammonia,
+05,Small camera module,1,for the test cups,
+06,White LED ring,1,fixed and repeatable light,
+07,Ammonia test reagent (salicylate or Nessler) and cuvettes,1,a standard liquid test of TOTAL ammonia,
+08,Conductivity kit K 1.0 with isolated carrier (Atlas EC-KIT-1.0; the same probe SalinityEye uses),1,salinity for oxygen and ammonia correction and the tilapia salinity prompt; calibrate at 12880 and 80000 uS/cm as in SalinityEye; listed 259.99,259.99
+09,Electrically isolated carrier for any probe circuit that lacks one (Atlas),1,three probes share one pond so each circuit needs isolation; listed 32.99,32.99
+10,Nitrite test reagent and cuvettes,1,second cup in the same dark holder; record whether the kit reports nitrite as N; rough 10-20 (not quoted),
+11,Chloride test strips,1,monthly check that chloride is at least 10 times nitrite (SRAC 462); rough 10-20 (not quoted),
+12,12 V piezo siren and relay module,1,offline alarm on the pond bank; rough 8-20 (not quoted),
+13,RS485 to TTL adapter,1,only with the optical DO probe 02a; rough 3-8 (not quoted),
+14,20 W solar panel (pond bank),1,owner design value,
+15,12.8 V LiFePO4 battery (about 6 Ah) with charge controller and 5 V buck converter,1,replaces the 3.2 V pack because the optical probe and siren need 12 V; rough 40-70 (not quoted),
+16,Secchi disk,1,weekly water clarity reading in the log; rough 15-30 (not quoted),
+17,Weatherproof enclosure and cable glands,1,,
