@@ -1,0 +1,37 @@
+{
+  "note": "Predicted from assumed pond behaviour; not measured.",
+  "runs": 200,
+  "seed": 20261220,
+  "settings": {
+    "readings 19:00-22:00": {
+      "nights": 2600,
+      "true_low": 1336,
+      "warned": 1499,
+      "hit": 999,
+      "missed": 337,
+      "false": 500,
+      "missed_share_of_true_low": 0.2522455089820359,
+      "false_share_of_warned": 0.333555703802535
+    },
+    "readings 19:00-21:00": {
+      "nights": 2600,
+      "true_low": 1340,
+      "warned": 1554,
+      "hit": 978,
+      "missed": 362,
+      "false": 576,
+      "missed_share_of_true_low": 0.2701492537313433,
+      "false_share_of_warned": 0.37065637065637064
+    },
+    "readings 19:00-22:00, noisy probe (0.4 mg/L)": {
+      "nights": 2600,
+      "true_low": 1336,
+      "warned": 1474,
+      "hit": 914,
+      "missed": 422,
+      "false": 560,
+      "missed_share_of_true_low": 0.3158682634730539,
+      "false_share_of_warned": 0.37991858887381275
+    }
+  }
+}

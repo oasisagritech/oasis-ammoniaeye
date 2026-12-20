@@ -12,6 +12,7 @@ Nothing here is measured. It shows where the design is weak before parts are bou
 
     python -m pytest -q          # includes sim/test_pond_mc.py
     python sim/pond_mc.py        # 200 ponds x 14 days per setting, about a minute
+    python sim/dawn_forecast.py  # night oxygen forecast, 200 ponds x 13 nights
 
 ## What it found (2026-12-08)
 
@@ -43,6 +44,26 @@ not prompted ("missed"), 200 simulated 14-day deployments:
    (field protocol step 1) during the 14-day run.
 4. **Colour-chart resolution matters little** next to timing; pH error dominates the toxic fraction.
 5. The pH-swing prompt is robust: a calibration offset cancels out in the day's swing.
+
+## Dusk-to-dawn oxygen forecast (2026-12-20)
+
+`sim/dawn_forecast.py` tests the night forecast added in `src/ammoniaeye/water.py`: readings from
+19:00 to 22:00 are projected in a straight line to 06:00, and DO_FORECAST sounds if the projection
+is below 4 mg/L. 200 simulated ponds x 13 nights:
+
+| Setting | Nights truly below 4 mg/L | Missed | False when warned |
+| --- | --- | --- | --- |
+| Readings 19:00-22:00 | 1336 of 2600 | 25% | 33% |
+| Readings 19:00-21:00 | 1340 of 2600 | 27% | 37% |
+| Readings 19:00-22:00, noisy probe (0.4 mg/L) | 1336 of 2600 | 32% | 38% |
+
+1. **The straight-line forecast is only a rough early warning.** In this model it misses a quarter
+   of the low nights and a third of its warnings are not needed. The DO_LOW alarm, which sounds as
+   soon as oxygen drops below 3 mg/L, stays the main protection; the forecast gives earlier notice
+   on most bad nights.
+2. **The simulated night curve is itself a guess.** Its lowest oxygen falls near midnight, while
+   field guidance (UF/IFAS FA27) says ponds are lowest just before daybreak. The 14-day pond run
+   should log whole nights so the model, and the forecast, can be fitted to a real pond.
 
 ## Assumptions
 

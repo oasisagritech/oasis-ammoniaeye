@@ -41,7 +41,7 @@ class Sensors:
     tan_steps: tuple = ()         # colour levels the camera can tell apart; empty = continuous
     tan_rel_sd: float = 0.15      # camera read of the test cup between levels, fraction of reading
     tan_reads_per_day: int = 1    # photograph once a day, 1-2 h after the main feeding
-    tan_read_hour: int = 11       # wiring.md: 1-2 h after the main feeding
+    tan_read_hour: int = 11       # the original 11:00 read; wiring.md now uses 16:00 (see README)
     tan_hold_hours: float = 24.0  # how long the pod keeps using a cup reading before it lapses
 
 
