@@ -37,4 +37,29 @@ module holder() {
     translate([0,0,cup_h-1]) cube([cam_w-6, cam_h-6, wall+2], center=true);
   }
 }
-holder();
+// Revision 4: a light cap carrying the camera and a 16-LED ring above the cuvette.
+// Camera: Raspberry Pi Camera Module 3 (holes 21 x 12.5, from its drawing). Ring: 44.5 mm outside, 6.7 thick.
+cap_od = 50; chamber_id = 45.2; skirt_id = od + 0.4;
+cap_h = 30.8;                      // skirt 10, stop lip 1.5, 45-degree cone, chamber, 3 mm top
+module cap() {                     // modelled the way it sits on the holder; printed top-down
+  top = cap_h - 3;
+  difference() {
+    union() {
+      cylinder(d=cap_od, h=cap_h - 0.6, $fn=96);
+      translate([0,0,cap_h - 0.6]) cylinder(d1=cap_od, d2=cap_od - 1.2, h=0.6, $fn=96);
+    }
+    translate([0,0,-1]) cylinder(d=skirt_id, h=11, $fn=96);                       // slides over the holder
+    translate([0,0,10-eps]) cylinder(d=34, h=1.5+2*eps, $fn=96);                  // lip that rests on the rim
+    translate([0,0,11.5]) cylinder(d1=34, d2=chamber_id, h=(chamber_id-34)/2, $fn=96);
+    translate([0,0,11.5+(chamber_id-34)/2-eps]) cylinder(d=chamber_id, h=top-11.5-(chamber_id-34)/2+eps, $fn=96);
+    translate([-6,-6,top-1]) cube([12,12,5]);                                     // lens window
+    translate([-5,-13,cap_h-1.5]) cube([10,7.2,3]);                               // flex relief
+    for (x=[-10.5,10.5], y=[0,-12.4]) translate([x,y,top-1]) cylinder(d=1.8, h=5, $fn=24);
+    translate([0,19,top-1]) cylinder(d=5, h=5, $fn=32);                           // ring wires
+  }
+}
+part = "all";  // "all", "holder" or "cap"
+if (part == "holder") holder();
+if (part == "cap") translate([0,0,cap_h]) rotate([180,0,0]) cap();
+
+if (part == "all") { holder(); translate([55,0,cap_h]) rotate([180,0,0]) cap(); }

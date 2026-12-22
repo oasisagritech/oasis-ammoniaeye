@@ -1,12 +1,22 @@
 {
-  "reagent_cup_holder": {
-    "volume": 37386.0,
-    "bed_area": 1016.8,
-    "overhang": 37.9,
-    "size": [
-      36.0,
-      36.0,
-      53.0
-    ]
-  }
+ "reagent_cup_holder": {
+  "volume": 37386.0,
+  "bed_area": 1016.8,
+  "overhang": 37.9,
+  "size": [
+   36.0,
+   36.0,
+   53.0
+  ]
+ },
+ "camera_cap": {
+  "volume": 23923.7,
+  "bed_area": 1625.5,
+  "overhang": 77.1,
+  "size": [
+   50.0,
+   50.0,
+   30.8
+  ]
+ }
 }
