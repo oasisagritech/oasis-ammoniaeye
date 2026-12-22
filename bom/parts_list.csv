@@ -4,7 +4,7 @@ id,part,qty,notes,price_usd
 02b,OR galvanic dissolved oxygen probe with interface (Atlas DO kit or DFRobot SEN0237-A),1,alternative to 02a: new membrane cap every 1-2 months in muddy water and monthly filling solution (DFRobot); listed 344.99 (Atlas) or 169 (DFRobot) on 2026-12-20,
 03,Gel-filled pH electrode with interface on an electrically isolated carrier (e.g. Atlas pH kit),1,needs 4.0 and 7.0 buffers; Atlas kit includes an isolated carrier; listed 174.99 at atlas-scientific.com on 2026-12-20,174.99
 04,Waterproof temperature probe (DS18B20 type),1,used to correct pH and DO and ammonia,
-05,Small camera module,1,for the test cups,
+05,Raspberry Pi Camera Module 3 Wide,1,for the test cups; focuses from 5 cm; listed 38.50 at adafruit.com (product 5658) on 2026-12-22 (out of stock that day),38.50
 06,White LED ring,1,fixed and repeatable light,
 07,Ammonia test reagent (salicylate or Nessler) and cuvettes,1,a standard liquid test of TOTAL ammonia,
 08,Conductivity kit K 1.0 with isolated carrier (Atlas EC-KIT-1.0; the same probe SalinityEye uses),1,salinity for oxygen and ammonia correction and the tilapia salinity prompt; calibrate at 12880 and 80000 uS/cm as in SalinityEye; listed 259.99,259.99

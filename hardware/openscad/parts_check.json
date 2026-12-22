@@ -95,8 +95,8 @@
    },
    "stl": "stl/camera_cap.stl",
    "print_axis": "z",
-   "min_saving": 0,
-   "why": "new part 2026-12-22",
+   "min_saving": -2,
+   "why": "2026-12-22: taller cap for the wide camera",
    "holes": [
     [
      [
@@ -160,7 +160,7 @@
     [
      23.8,
      0,
-     15
+     30
     ]
    ]
   }

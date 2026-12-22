@@ -38,9 +38,9 @@ module holder() {
   }
 }
 // Revision 4: a light cap carrying the camera and a 16-LED ring above the cuvette.
-// Camera: Raspberry Pi Camera Module 3 (holes 21 x 12.5, from its drawing). Ring: 44.5 mm outside, 6.7 thick.
+// Camera: Raspberry Pi Camera Module 3 Wide (holes 21 x 12.5, from its drawing). Ring: 44.5 mm outside, 6.7 thick.
 cap_od = 50; chamber_id = 45.2; skirt_id = od + 0.4;
-cap_h = 30.8;                      // skirt 10, stop lip 1.5, 45-degree cone, chamber, 3 mm top
+cap_h = 66;                        // tall enough that the wide lens is at least 5 cm (its closest focus) from the sample
 module cap() {                     // modelled the way it sits on the holder; printed top-down
   top = cap_h - 3;
   difference() {
