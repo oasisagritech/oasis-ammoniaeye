@@ -6,14 +6,14 @@ AmmoniaEye (PondBio) is a pond or tank pod for intensive Nile tilapia, tilapia w
 
 Because a night oxygen crash can kill a pond within hours, the pod also has an **offline alarm**: a siren on the pond bank, plus an SMS where there is mobile signal, when oxygen is low now, when the evening oxygen trend projects below 4 mg/L before dawn, when the water nears the tilapia temperature limits, or when a probe reading is missing. It sits between the Fish activity monitor and AquaGreen. It is not for black soldier fly larvae (that is FrassPulse).
 
-**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are filled only where a supplier page was read; the rest are blank or marked rough. The OpenSCAD file has not been rendered, sliced or printed.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are filled only where a supplier page was read; the rest are blank or marked rough. The OpenSCAD file has been rendered but not sliced or printed.
 
 ## Contents
 - `src/ammoniaeye/core.py` - the ammonia calculation and prompts
 - `src/ammoniaeye/water.py` - salinity from conductivity, oxygen solubility and salinity correction, the night oxygen forecast, alarms, species profiles (tilapia, mullet, tilapia with mullet) and the chloride:nitrite check
 - `src/ammoniaeye/export.py` - writes the shared Oasis export format (checked by [oasis-discovery](https://github.com/oasisagritech/oasis-discovery))
 - `bom/parts_list.csv` - parts; prices filled only where a supplier page was read
-- `hardware/openscad/reagent_cup_holder.scad` - editable mount, CAD drafted only
+- `hardware/openscad/reagent_cup_holder.scad` - editable mount, CAD rendered only
 - `hardware/wiring.md` - how the parts connect
 - `docs/FIELD_PROTOCOL.md` - how to run a first honest test
 - `tests/` - `pytest -q`
