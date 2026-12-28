@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "AmmoniaEye (PondBio)"
+repo = "https://github.com/oasisagritech/oasis-ammoniaeye"
+version = "0.2.0"
+release = "https://doi.org/10.5281/zenodo.24876753"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "A pond pod that logs dissolved oxygen, pH, salinity and temperature every few minutes, sounds an offline alarm when oxygen falls at night, and photographs ammonia and nitrite test cups once a day, to work out how toxic the water is. Stage: Concept (TRL 2). Literature basis, parts list and test protocol published; next milestone is a bench build. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24876753"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "bom/parts_list.csv"
+manufacturing-instructions = "hardware/wiring.md"
+user-manual = "docs/FIELD_PROTOCOL.md"
+source = ["hardware/openscad/reagent_cup_holder.scad"]
+
+[[image]]
+location = "hardware/openscad/preview.png"
+depicts = "Preview of the AmmoniaEye (PondBio) design"
+
+[[part]]
+name = "camera cap"
+tsdc = "3DP"
+source = "hardware/openscad/reagent_cup_holder.scad"
+export = ["hardware/openscad/stl/camera_cap.stl"]
+[part.outer-dimensions]
+width = 50.0
+depth = 50.0
+height = 66.0
+
+[[part]]
+name = "reagent cup holder"
+tsdc = "3DP"
+source = "hardware/openscad/reagent_cup_holder.scad"
+export = ["hardware/openscad/stl/reagent_cup_holder.stl"]
+[part.outer-dimensions]
+width = 36.0
+depth = 36.0
+height = 53.0
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24876753"
+installation-guide = "README.md"
