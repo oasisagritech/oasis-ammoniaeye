@@ -35,7 +35,7 @@ Because a night oxygen crash can kill a pond within hours, the pod also has an *
 Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
 
 ## Cite
-Haddad H. (2026). AmmoniaEye (PondBio) v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24876753
+Haddad H. (2026). AmmoniaEye (PondBio) v0.3.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24876753
 
 ## Use of AI
 

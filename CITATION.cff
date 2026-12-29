@@ -5,14 +5,14 @@ type: software
 title: 'AmmoniaEye (PondBio): dissolved oxygen, pH, temperature and camera-read ammonia for fish ponds'
 abstract: A pond or tank pod that logs dissolved oxygen, pH and water temperature and photographs a standard
   ammonia test cup once or twice a day, then calculates the toxic un-ionized ammonia fraction. It is a
-  concept (TRL 2); nothing has been built or measured yet.
-  Version 0.2.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
+  concept (TRL 2); nothing has been built or measured yet. Version 0.2.0 adds published software checks
+  on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
 authors:
 - given-names: Hicham
   family-names: Haddad
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
-version: 0.2.0
+version: 0.3.0
 license: MIT
 repository-code: https://github.com/oasisagritech/oasis-ammoniaeye
 url: https://oasisagritech.org/products/ammoniaeye/
